@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>رحلة البطل للدراسة</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f1f0ff;--card:#fff;--ink:#1d1b4b;--mute:#66648c;--line:#e0def7;--pri:#5b4bff;--gold:#ffb800;--mint:#12b886;--coral:#ff6b6b;--soft:#ece9ff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f0d2a;--card:#1a1744;--ink:#eeedff;--mute:#aaa8d8;--line:#2e2a6b;--soft:#26225c;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f0d2a;--card:#1a1744;--ink:#eeedff;--mute:#aaa8d8;--line:#2e2a6b;--soft:#26225c;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Cairo","Segoe UI",Tahoma,Arial,sans-serif;line-height:1.7}
+.wrap{max-width:780px;margin:0 auto;padding:12px 14px 110px}
+.hero{position:relative;overflow:hidden;color:#fff;border-radius:26px;padding:18px;margin-bottom:14px;background:radial-gradient(circle at 15% 20%,#fff5 0 2px,transparent 3px),radial-gradient(circle at 80% 30%,#fff6 0 2px,transparent 3px),radial-gradient(circle at 60% 80%,#fff4 0 2px,transparent 3px),linear-gradient(135deg,#2a1f8f,#5b4bff 60%,#8b5cf6);border-bottom:6px solid #1c1470}
+.hrow{display:flex;gap:14px;align-items:center}
+.av{font-size:3.6rem;line-height:1;background:#ffffff26;border-radius:22px;padding:8px 12px;animation:fl 3s ease-in-out infinite}
+@keyframes fl{50%{transform:translateY(-7px) rotate(-3deg)}}
+.hero h1{margin:0;font-size:1.35rem;font-weight:900}.hero p{margin:0;opacity:.92;font-size:.92rem}
+.xp{height:14px;background:#0003;border-radius:99px;overflow:hidden;margin:10px 0 4px}
+.xp i{display:block;height:100%;background:linear-gradient(90deg,#ffd43b,#ff922b);border-radius:99px;transition:width .6s;position:relative}
+.xp i::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,#fff7 50%,transparent 70%);animation:sh 2.4s infinite}
+@keyframes sh{from{transform:translateX(100%)}to{transform:translateX(-100%)}}
+.chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}.chip{background:#ffffff26;border-radius:99px;padding:2px 12px;font-weight:700;font-size:.88rem}
+.banner{background:#fff1d6;color:#5a3b00;border-radius:14px;padding:8px 14px;margin-bottom:12px;font-weight:700;border-bottom:4px solid #f0c26a}
+section{display:none}section.on{display:block;animation:in .35s ease}
+@keyframes in{from{opacity:0;transform:translateY(10px)}}
+.card{background:var(--card);border:2px solid var(--line);border-bottom-width:5px;border-radius:20px;padding:14px 16px;margin-bottom:13px}
+.card h2{margin:0 0 8px;font-size:1.12rem;font-weight:800}
+.nav{position:fixed;inset:auto 0 0 0;z-index:20;background:var(--card);border-top:2px solid var(--line);display:flex;justify-content:center;gap:2px;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px))}
+.nav button{flex:1;max-width:110px;border:0;background:none;color:var(--mute);font:inherit;font-size:.72rem;font-weight:700;border-radius:14px;padding:4px 0;cursor:pointer;transition:.2s}
+.nav button b{display:block;font-size:1.35rem;line-height:1.3}
+.nav button[aria-selected=true]{background:var(--soft);color:var(--pri);transform:translateY(-3px)}
+button:focus-visible,summary:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.days{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-bottom:12px}
+.days button{border:2px solid var(--line);background:var(--card);color:var(--ink);font:inherit;border-radius:14px;padding:5px 0;cursor:pointer;font-size:.78rem;font-weight:700}
+.days button[aria-pressed=true]{background:var(--pri);color:#fff;border-color:var(--pri)}
+.days .td{box-shadow:0 0 0 2px var(--gold)}
+.dot{display:block;margin:2px auto 0;width:11px;height:11px;border-radius:50%;border:2px solid currentColor;opacity:.5}.dot.p{background:linear-gradient(90deg,var(--mint) 50%,transparent 50%);opacity:1}.dot.f{background:var(--mint);border-color:var(--mint);opacity:1}
+.bar{height:14px;border-radius:99px;background:var(--soft);overflow:hidden}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--mint),#4dd4ac);transition:width .5s;border-radius:99px}
+.msg{margin:6px 0 0;font-weight:700;color:var(--mute)}
+.task{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line);cursor:pointer}.task:first-of-type{border-top:0}
+.task input{appearance:none;width:28px;height:28px;border:3px solid var(--line);border-radius:9px;flex:0 0 auto;margin:2px 0 0;cursor:pointer;display:grid;place-items:center;transition:.2s}
+.task input:checked{background:var(--mint);border-color:var(--mint);animation:pop .35s}.task input:checked::after{content:"✓";color:#fff;font-weight:900}
+@keyframes pop{50%{transform:scale(1.35)}}
+.task b{display:block}.task small{color:var(--mute);display:block}.task.done b{text-decoration:line-through;opacity:.55}
+.tag{display:inline-block;background:#ffb80033;border-radius:8px;padding:0 8px;font-size:.78rem;margin-inline-start:6px}
+.btn{border:0;background:var(--pri);color:#fff;font:inherit;font-weight:800;padding:8px 18px;border-radius:14px;cursor:pointer;box-shadow:0 4px 0 #3b2fc4;margin:3px;transition:transform .1s}
+.btn:active{transform:translateY(3px);box-shadow:none}.btn.g{background:var(--gold);color:#3b2a00;box-shadow:0 4px 0 #c78f00}.btn.m{background:var(--mint);box-shadow:0 4px 0 #0c8a64}.btn.s{background:var(--soft);color:var(--ink);box-shadow:0 4px 0 var(--line)}
+.timer{text-align:center}.timer .t{font-size:3rem;font-weight:900;color:var(--pri);letter-spacing:2px}
+input[type=text],input[type=date],textarea{width:100%;font:inherit;padding:8px 12px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
+textarea{min-height:84px}
+.row{display:flex;gap:8px;align-items:center;margin:6px 0}.row>input{flex:1}
+.pn{flex:0 0 32px;height:32px;border-radius:10px;display:grid;place-items:center;color:#fff;font-weight:800}.tm{max-width:120px}
+.x{border:0;background:none;font-size:1.2rem;cursor:pointer}
+.chipx{display:inline-block;color:#fff;font-weight:700;padding:1px 12px;border-radius:99px;margin:2px}
+details{border:2px solid var(--line);background:var(--card);border-radius:16px;margin-bottom:10px;padding:2px 14px}summary{cursor:pointer;padding:10px 0;font-weight:800}
+details ol,details ul{margin:0 0 10px;padding-inline-start:22px}details p{margin:0 0 10px;color:var(--mute)}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:500px}th,td{border:1px solid var(--line);padding:6px;text-align:center;font-size:.88rem}th{background:var(--soft)}td.l{text-align:start}tr.now td{background:#ffb80022}
+.box{width:26px;height:26px;border:2px solid var(--line);border-radius:7px;background:none;color:var(--mint);font-weight:900;cursor:pointer;padding:0}
+.bg{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:9px}.bd{text-align:center;border-radius:16px;background:var(--soft);padding:10px 4px;font-size:.82rem;font-weight:700}.bd b{display:block;font-size:2rem}.bd.lk{opacity:.4;filter:grayscale(1)}
+.chest{font-size:4rem;text-align:center;cursor:pointer;background:none;border:0;display:block;margin:0 auto}.chest.rdy{animation:shk 1s infinite}@keyframes shk{20%{transform:rotate(-8deg)}40%{transform:rotate(8deg)}60%{transform:rotate(-5deg)}}
+.avs button{font-size:1.8rem;border:3px solid var(--line);background:var(--card);border-radius:14px;cursor:pointer;margin:3px}.avs button.sel{border-color:var(--pri);background:var(--soft)}
+.mo{position:fixed;inset:0;background:#0d0a3acc;z-index:50;display:grid;place-items:center;padding:16px}
+.md{background:var(--card);border-radius:26px;max-width:420px;width:100%;padding:22px;text-align:center;border-bottom:7px solid var(--pri);animation:pp .45s cubic-bezier(.3,1.5,.5,1)}@keyframes pp{from{transform:scale(.7);opacity:0}}
+.md .big{font-size:4.2rem;animation:fl 3s infinite}.md h2{margin:4px 0}
+.pm{background:#ffb80026;border-radius:14px;padding:8px 12px;margin:10px 0;font-weight:700}
+.toast{position:fixed;left:50%;bottom:calc(86px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#1d1b4b;color:#fff;padding:9px 18px;border-radius:99px;font-weight:700;z-index:60;animation:in .3s}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:560px){.grid2{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{body{background:#fff;color:#000}.hero,.nav,.noprint,.banner{display:none!important}section:not(.on){display:none}.card{border-color:#888}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="hero" id="hero"></div>
+<div id="bn"></div>
+<section id="t-home" class="on"></section>
+<section id="t-school"></section>
+<section id="t-week"></section>
+<section id="t-guide"></section>
+<section id="t-ach"></section>
+<section id="t-set"></section>
+</div>
+<nav class="nav" id="nav"></nav>
+<div id="ov"></div>
+
+<script>
+var DAYS=[
+{n:'السبت',s:[['الرياضيات',25,'حل 5 إلى 8 مسائل: مسألة من كل نوع، ثم أعد حل واحدة دون النظر إلى المثال.'],['مادة حفظية',20,'اقرأ الدرس مرة، أغلق الكتاب، اكتب ما تتذكره، ثم أكمل الناقص بقلم آخر.']]},
+{n:'الأحد',s:[['الفيزياء',25,'اكتب القوانين ومعنى الرموز والوحدات، ثم حل: المعطيات، المطلوب، القانون، التعويض.'],['بطاقات',20,'10 دقائق بطاقات، و10 دقائق شرح الدرس بصوت عالٍ.']]},
+{n:'الاثنين',s:[['الكيمياء',25,'راجع الرموز والمفاهيم، ثم وازن 3 معادلات كتابةً.'],['تلخيص درس',20,'نصف صفحة بالخطوات الثلاث.']]},
+{n:'الثلاثاء',s:[['الرياضيات',25,'مسائل جديدة + مسألتان من دفتر أخطائي.'],['بطاقات',20,'راجع بطاقات الأمس وأضف جديدة.']]},
+{n:'الأربعاء',s:[['الفيزياء',25,'مسائل الدرس الأصعب، ثم القوانين من الذاكرة.'],['دفتر الأخطاء',20,'أعد حل أخطاء الأسبوع.']]},
+{n:'الخميس',s:[['الكيمياء',25,'اختبر نفسك: اكتب كل ما تذكره عن الدرس.'],['مادة حفظية',20,'راجع ملخصات الأسبوع بصوت عالٍ.']]},
+{n:'الجمعة',s:[['مراجعة خفيفة',20,'يوم راحة: راجع أصعب شيء ثم استمتع بوقتك.']]}];
+var FIX=['أبعد الهاتف خارج الغرفة وقت الدراسة','حللت تمارين ولم أكتفِ بالقراءة','كتبت أخطائي في الدفتر','شرحت ما تعلمته بصوت عالٍ دقيقتين','جهزت حقيبة الغد','شربت ماء ونمت في وقتي'];
+var LV=['مستكشف','متدرب','فارس','محارب','بطل','أسطورة'],AVS=['🦊','🐼','🦁','🐲','🦄','🚀'];
+var NAV=[['home','🏠','رحلتي'],['school','🏫','مدرستي'],['week','📅','جدولي'],['guide','📚','الدليل'],['ach','🏆','إنجازاتي'],['set','⚙️','إعدادات']];
+var KEY='adv-study-v2',D,sel,sel2=0,now=new Date(),off=(now.getDay()+1)%7,tab='home';
+function $(i){return document.getElementById(i)}
+function esc(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function uid(){return Math.random().toString(36).slice(2,8)}
+function dk(d){return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
+function dateOf(i){var d=new Date(now);d.setDate(now.getDate()-off+i);return d}
+function ids(i){var r=[];DAYS[i].s.forEach(function(_,k){r.push('s'+k)});FIX.forEach(function(_,k){r.push('f'+k)});return r}
+function pv(i){return D.prog[dk(dateOf(i))]||{}}
+function pct(i){var v=pv(i),a=ids(i);return a.filter(function(x){return v[x]}).length/a.length}
+function defs(){return{name:'',msg:'',av:'🦊',reward:'',school:[[],[],[],[],[],[],[]],hw:[],ex:[],prog:{},snaps:[],note:{}}}
+function load(){D=defs();try{var s=JSON.parse(localStorage.getItem(KEY));if(s)D=Object.assign(D,s)}catch(e){}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}}
+function hue(s){var h=0;for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))%360;return 'hsl('+h+',65%,50%)'}
+function pts(){var p=0;for(var k in D.prog){var v=D.prog[k],n=0;for(var x in v)if(v[x])n++;p+=n*10;var q=k.split('-'),i=(new Date(+q[0],q[1]-1,+q[2]).getDay()+1)%7;if(ids(i).every(function(x){return v[x]}))p+=30}return p}
+function streak(){var s=0;for(var k=0;k<90;k++){var d=new Date(now);d.setDate(now.getDate()-k);var v=D.prog[dk(d)]||{},i=(d.getDay()+1)%7;if(ids(i).every(function(x){return v[x]}))s++;else if(k>0)break}return s}
+function weekFull(){var w=0;for(var i=0;i<7;i++)if(pct(i)>=1)w++;return w}
+function toast(t){var e=document.createElement('div');e.className='toast';e.textContent=t;document.body.appendChild(e);setTimeout(function(){e.remove()},2300)}
+function boom(el){if(matchMedia('(prefers-reduced-motion:reduce)').matches||!el||!el.getBoundingClientRect)return;var r=el.getBoundingClientRect(),E=['⭐','✨','🎉','💫'];for(var i=0;i<12;i++){var s=document.createElement('span');s.textContent=E[i%4];s.style.cssText='position:fixed;z-index:70;pointer-events:none;font-size:20px;left:'+(r.left+r.width/2)+'px;top:'+(r.top+r.height/2)+'px';document.body.appendChild(s);var a=Math.random()*6.28,d=50+Math.random()*80;s.animate([{transform:'translate(0,0) scale(.5)',opacity:1},{transform:'translate('+Math.cos(a)*d+'px,'+(Math.sin(a)*d-40)+'px) scale(1.3)',opacity:0}],{duration:900,easing:'ease-out'}).onfinish=function(){this.effect.target.remove()}}}
+function lvl(){var p=pts();return{p:p,l:Math.floor(p/150),n:LV[Math.min(Math.floor(p/150),5)],into:p%150}}
+function tg(id,e){var k=dk(dateOf(sel)),b=lvl().l;D.prog[k]=D.prog[k]||{};D.prog[k][id]=!D.prog[k][id];save();if(D.prog[k][id]){boom(e.target);if(lvl().l>b)toast('🎊 ترقيت إلى مستوى جديد!');else if(pct(sel)>=1)toast('🌟 أنجزت اليوم كاملًا! +30 نقطة')}render()}
+function task(id,t,sub,tag,d){return '<label class="task'+(d?' done':'')+'"><input type="checkbox" '+(d?'checked':'')+' onchange="tg(\''+id+'\',event)"><span><b>'+t+(tag?'<span class="tag">'+tag+'</span>':'')+'</b>'+(sub?'<small>'+sub+'</small>':'')+'</span></label>'}
+function exams(){var t0=new Date(now.getFullYear(),now.getMonth(),now.getDate());return D.ex.map(function(e){return{id:e.id,n:e.n,d:e.d,left:Math.ceil((new Date(e.d+'T00:00')-t0)/864e5)}}).filter(function(e){return e.left>=0}).sort(function(a,b){return a.left-b.left})}
+function hero(){var L=lvl(),nm=D.name||'أيها البطل';
+$('hero').innerHTML='<div class="hrow"><div class="av">'+D.av+'</div><div><h1>أهلًا يا '+esc(nm)+'</h1><p>'+L.n+' · المستوى '+(L.l+1)+'</p></div></div><div class="xp"><i style="width:'+(L.into/150*100)+'%"></i></div><small>'+L.into+' / 150 نقطة للمستوى التالي</small><div class="chips"><span class="chip">⭐ '+L.p+' نقطة</span><span class="chip">🔥 '+streak()+' أيام متتالية</span><span class="chip">✅ '+weekFull()+' / 7 هذا الأسبوع</span></div>';
+var x=exams()[0];$('bn').innerHTML=x&&x.left<=14?'<div class="banner">📝 اختبار '+esc(x.n)+(x.left?' بعد '+x.left+' يوم. ابدأ المراجعة!':' اليوم. بالتوفيق!')+'</div>':''}
+function home(){var k=dk(dateOf(sel)),v=pv(sel),p=pct(sel),d=DAYS[sel],tom=D.school[(off+1)%7];
+var days=DAYS.map(function(x,i){var q=pct(i);return '<button class="'+(i===off?'td':'')+'" aria-pressed="'+(i===sel)+'" onclick="sel='+i+';render()">'+x.n+'<span class="dot '+(q>=1?'f':q>0?'p':'')+'"></span></button>'}).join('');
+var ses=d.s.map(function(s,i){return task('s'+i,s[0],s[2],s[1]+' دقيقة',v['s'+i])}).join('');
+var fx=FIX.map(function(f,i){return task('f'+i,f,'','',v['f'+i])}).join('');
+var bag=tom.length?tom.map(function(s){return '<span class="chipx" style="background:'+hue(s.s||'x')+'">'+esc(s.s||'حصة')+'</span>'}).join(''):'<p class="msg">أضف جدول مدرستك من تبويب «مدرستي» لتظهر حقيبة الغد هنا.</p>';
+var hw=D.hw.map(function(h){return '<div class="row"><label class="task" style="border:0;padding:2px 0;flex:1"><input type="checkbox" '+(h.done?'checked':'')+' onchange="hwT(\''+h.id+'\')"><span><b style="'+(h.done?'text-decoration:line-through;opacity:.55':'')+'">'+esc(h.t)+'</b></span></label><button class="x" aria-label="حذف" onclick="hwD(\''+h.id+'\')">🗑</button></div>'}).join('');
+$('t-home').innerHTML='<div class="days">'+days+'</div><div class="card"><h2>مهمة '+(sel===off?'اليوم':'يوم '+d.n)+'</h2><div class="bar"><i style="width:'+Math.round(p*100)+'%"></i></div><p class="msg">'+(p>=1?'أحسنت يا بطل! أنهيت كل المهمات 🌟':p>0?'بداية رائعة، أكمل بهدوء 💪':'ابدأ بأول مهمة، وخطوة واحدة تكفي 🚀')+'</p></div>'
++'<div class="card"><h2>🎯 جلسة الدراسة (+10 نقاط لكل مهمة)</h2>'+ses+'</div><div class="card"><h2>🛡️ عادات الأبطال اليومية</h2>'+fx+'</div>'
++'<div class="grid2"><div class="card"><h2>🎒 حقيبة الغد</h2>'+bag+'</div><div class="card"><h2>📝 تمارين اليوم</h2><input type="text" id="exi" placeholder="مثال: ص 45 تمارين 3 إلى 8" value="'+esc(D.note[k]||'')+'" oninput="D.note[dk(dateOf(sel))]=this.value;save()"></div></div>'
++'<div class="card"><h2>📋 واجباتي</h2>'+hw+'<div class="row"><input type="text" id="hwi" placeholder="مثال: رياضيات، ص 45" aria-label="واجب جديد"><button class="btn m" onclick="hwA()">إضافة</button></div></div>'
++'<div class="card timer"><h2>⏱️ مؤقت التركيز</h2><div class="t" id="tm">25:00</div><p class="msg">25 دقيقة تركيز كامل، ثم 5 دقائق راحة.</p><button class="btn" id="tgo" onclick="tgo()">ابدأ</button><button class="btn s" onclick="trs()">إعادة</button></div>'
++'<div class="card"><button class="btn g" onclick="snap()">💾 احفظ نسخة من هذا اليوم</button><span class="msg"> تجدها في «إنجازاتي»</span></div>'}
+function hwA(){var v=$('hwi').value.trim();if(!v)return;D.hw.push({id:uid(),t:v,done:false});save();render()}
+function hwT(i){D.hw.forEach(function(h){if(h.id===i)h.done=!h.done});save();render()}
+function hwD(i){D.hw=D.hw.filter(function(h){return h.id!==i});save();render()}
+function school(){var L=D.school[sel2],tabs=DAYS.map(function(x,i){return '<button class="btn '+(i===sel2?'':'s')+'" onclick="sel2='+i+';render()">'+x.n+'</button>'}).join('');
+var rows=L.map(function(p,i){return '<div class="row"><span class="pn" style="background:'+hue(p.s||'x')+'">'+(i+1)+'</span><input type="text" value="'+esc(p.s)+'" placeholder="المادة" aria-label="المادة" onchange="edP(\''+p.id+'\',\'s\',this.value)"><input type="text" class="tm" value="'+esc(p.t)+'" placeholder="الوقت" aria-label="الوقت" onchange="edP(\''+p.id+'\',\'t\',this.value)"><button class="x" aria-label="حذف" onclick="dlP(\''+p.id+'\')">🗑</button></div>'}).join('')||'<p class="msg">لا توجد حصص بعد. اضغط «إضافة حصة».</p>';
+var ex=exams().map(function(e){return '<div class="row"><b style="flex:1">'+esc(e.n)+'</b><span class="chipx" style="background:'+(e.left<=3?'var(--coral)':'var(--pri)')+'">'+(e.left?'بعد '+e.left+' يوم':'اليوم')+'</span><button class="x" aria-label="حذف" onclick="exD(\''+e.id+'\')">🗑</button></div>'}).join('')||'<p class="msg">لا توجد اختبارات قادمة.</p>';
+$('t-school').innerHTML='<div class="card"><h2>🏫 جدول حصص المدرسة</h2><div>'+tabs+'</div>'+rows+'<button class="btn m" onclick="adP()">＋ إضافة حصة</button><button class="btn g" onclick="fillQ()">جدول سريع (6 حصص من الأحد للخميس)</button><p class="msg">عدّل المادة والوقت مباشرة. يتغير لون كل مادة تلقائيًا.</p></div>'
++'<div class="card"><h2>⏳ الاختبارات القادمة</h2>'+ex+'<div class="row"><input type="text" id="exn" placeholder="اسم الاختبار" aria-label="اسم الاختبار"><input type="date" id="exd" aria-label="تاريخ الاختبار" style="max-width:160px"></div><button class="btn" onclick="exA()">إضافة اختبار</button></div>'}
+function adP(){D.school[sel2].push({id:uid(),s:'',t:''});save();render()}
+function edP(i,f,v){D.school[sel2].forEach(function(p){if(p.id===i)p[f]=v});save();render()}
+function dlP(i){D.school[sel2]=D.school[sel2].filter(function(p){return p.id!==i});save();render()}
+function fillQ(){for(var d=1;d<=5;d++)if(!D.school[d].length)for(var k=0;k<6;k++)D.school[d].push({id:uid(),s:'',t:''});save();render();toast('تمت الإضافة، اكتب أسماء المواد')}
+function exA(){var n=$('exn').value.trim(),d=$('exd').value;if(!n||!d){toast('اكتب الاسم والتاريخ');return}D.ex.push({id:uid(),n:n,d:d});save();render()}
+function exD(i){D.ex=D.ex.filter(function(e){return e.id!==i});save();render()}
+function week(){$('t-week').innerHTML='<div class="card"><h2>📅 جدول الدراسة الأسبوعي</h2><div class="scroll"><table><tr><th>اليوم</th><th>الجلسة الأولى</th><th>الجلسة الثانية</th></tr>'+DAYS.map(function(d,i){return '<tr'+(i===off?' class="now"':'')+'><td><b>'+d.n+'</b></td><td>'+d.s[0][0]+' ('+d.s[0][1]+' د)</td><td>'+(d.s[1]?d.s[1][0]+' ('+d.s[1][1]+' د)':'—')+'</td></tr>'}).join('')+'</table></div></div><div class="card"><h2>📈 خطة زيادة الوقت</h2><ul><li>الأسبوع الأول: 30 دقيقة يوميًا</li><li>الأسبوع الثاني: 45 دقيقة</li><li>بعد ذلك: ساعة إلى ساعة ونصف</li></ul><p class="msg">الثبات على وقت ثابت أهم من طول المدة.</p></div>'}
+var G=[['لماذا لا تكفي القراءة؟','<p>القراءة تعطيك شعورًا بالفهم، لكن العقل يثبّت ما تحاول استرجاعه. أغلق الكتاب واختبر نفسك.</p>'],
+['التلخيص بثلاث خطوات','<ol><li>اقرأ الدرس مرة وضع خطًا تحت الكلمات المهمة فقط.</li><li>أغلق الكتاب واكتب ما تتذكره.</li><li>قارن وأكمل الناقص بقلم آخر. الملخص نصف صفحة.</li></ol>'],
+['البطاقات','<ol><li>سؤال على وجه وجواب على الآخر.</li><li>أجب بصوتك قبل أن تقلب.</li><li>الخاطئة تعود غدًا. 10 دقائق يوميًا.</li></ol>'],
+['الشرح بصوت عالٍ والمراجعة المتباعدة','<p>اشرح الدرس كأنك معلم. وراجعه بعد يوم، ثم 3 أيام، ثم أسبوع.</p>'],
+['الرياضيات','<ol><li>اقرأ المثال المحلول ثم غطِّه وحاول حله.</li><li>5 إلى 8 مسائل يوميًا.</li><li>سجّل أخطاءك في دفتر أخطائي.</li></ol>'],
+['الفيزياء','<ol><li>اكتب المعطيات مع الوحدات.</li><li>اكتب المطلوب ثم القانون.</li><li>عوّض وتأكد من الوحدة.</li></ol>'],
+['الكيمياء','<ul><li>رموز العناصر بالبطاقات.</li><li>وازن معادلة كل يوم.</li><li>اكتب كل مفهوم بكلماتك.</li></ul>'],
+['من أين أحصل على التمارين؟','<ul><li>تمارين نهاية الدرس وكتاب الأنشطة.</li><li>أوراق المعلم والاختبارات السابقة.</li><li><a href="https://ar.khanacademy.org" target="_blank" rel="noopener">أكاديمية خان</a> و<a href="https://www.edraak.org" target="_blank" rel="noopener">إدراك</a>.</li><li><a href="https://quizlet.com" target="_blank" rel="noopener">Quizlet</a> و<a href="https://ankiweb.net" target="_blank" rel="noopener">Anki</a> للبطاقات.</li><li>يوتيوب: اسم الدرس + «الصف الثامن». شاهد ثم حل بنفسك.</li></ul>'],
+['قبل الاختبار وفي يومه','<ul><li>حل اختبارًا قديمًا بوقت حقيقي وراجع أخطاءك.</li><li>ليلة الاختبار: ملخص قصير ثم نوم مبكر.</li><li>اقرأ السؤال مرتين وابدأ بالأسهل.</li></ul>'],
+['جسمي وعقلي','<ul><li>نوم 8 إلى 9 ساعات، وماء وفطور.</li><li>حركة نصف ساعة، وراحة بين الجلسات.</li><li>بومودورو: 25 دقيقة تركيز و5 راحة.</li></ul>'],
+['إذا لم أفهم','<ul><li>اكتب سؤالك في ورقة «أسئلة للمعلم».</li><li>اسأل معلمك أو زميلًا في الغد.</li><li>شاهد شرحًا آخر، فقد يناسبك أسلوب غيره.</li></ul>'],
+['أفكر مثل الأبطال','<ul><li>«لم أفهم بعد» وليست «أنا فاشل».</li><li>الخطأ يعني أني أتعلم.</li><li>كل يوم أدرس فيه يقرّبني من المستوى التالي.</li></ul>']];
+function guide(){$('t-guide').innerHTML=G.map(function(g,i){return '<details'+(i===1?' open':'')+'><summary>'+g[0]+'</summary>'+g[1]+'</details>'}).join('')}
+function sheetH(p){var r='<tr><th>المهمة</th>'+DAYS.map(function(d){return '<th>'+d.n+'</th>'}).join('')+'</tr>';
+function bx(on,a){return p?'<span style="display:inline-block;width:22px;height:22px;border:2px solid #444">'+(on?'✓':'')+'</span>':'<button class="box" aria-label="تعليم" onclick="'+a+'">'+(on?'✓':'')+'</button>'}
+r+='<tr><td class="l">أنهيت جلسة الدراسة</td>'+DAYS.map(function(d,i){return '<td>'+bx(d.s.every(function(_,k){return pv(i)['s'+k]}),'sh('+i+',\'s\')')+'</td>'}).join('')+'</tr>';
+FIX.forEach(function(f,k){r+='<tr><td class="l">'+f+'</td>'+DAYS.map(function(d,i){return '<td>'+bx(pv(i)['f'+k],'sh('+i+',\'f'+k+'\')')+'</td>'}).join('')+'</tr>'});
+r+='<tr><td class="l"><b>يوم كامل ⭐</b></td>'+DAYS.map(function(d,i){return '<td>'+(pct(i)>=1?'⭐':'')+'</td>'}).join('')+'</tr>';return '<table id="stable">'+r+'</table>'}
+function sh(i,t){var k=dk(dateOf(i)),v=D.prog[k]=D.prog[k]||{},keys=t==='s'?DAYS[i].s.map(function(_,x){return 's'+x}):[t],on=!keys.every(function(x){return v[x]});keys.forEach(function(x){v[x]=on});save();render()}
+function prt(){var h='<html dir="rtl" lang="ar"><head><meta charset="utf-8"><title>ورقة الإنجاز</title><style>body{font-family:Tahoma,Arial;padding:20px}table{border-collapse:collapse;width:100%}td,th{border:1px solid #444;padding:6px;text-align:center}td:first-child{text-align:right}</style></head><body><h2>ورقة إنجاز '+esc(D.name||'البطل')+'</h2>'+sheetH(true)+'<p>مكافأتي: '+esc(D.reward||'—')+'</p></body></html>',w=null;try{w=window.open('','_blank')}catch(e){}
+if(w){w.document.write(h);w.document.close();setTimeout(function(){w.print()},300)}else{try{window.print()}catch(e){toast('الطباعة غير متاحة هنا. افتح الصفحة في المتصفح')}}}
+function badges(){var L=lvl(),s=streak(),n=0;for(var k in D.prog)for(var x in D.prog[k])if(D.prog[k][x])n++;var full=0;for(var i=0;i<7;i++)if(pct(i)>=1)full++;
+return[['👣','خطوتي الأولى',n>0],['☀️','يوم كامل',full>0||L.p>=40],['🔥','3 أيام متتالية',s>=3],['🏅','أسبوع بطل',full>=5],['🚀','500 نقطة',L.p>=500],['🏫','جدول مرتب',D.school.reduce(function(a,b){return a+b.length},0)>=5],['📋','3 واجبات',D.hw.filter(function(h){return h.done}).length>=3],['💾','حافظ النسخ',D.snaps.length>0]]}
+function ach(){var L=lvl(),ok=weekFull()>=5,b=badges().map(function(x){return '<div class="bd'+(x[2]?'':' lk')+'"><b>'+x[0]+'</b>'+x[1]+'</div>'}).join('');
+var sn=D.snaps.map(function(s,i){return '<div class="row"><span style="flex:1"><b>'+s.n+'</b> · '+s.p+'% · <small>'+esc(s.t)+'</small></span><button class="btn s" onclick="rsn('+i+')">استعادة</button><button class="x" aria-label="حذف" onclick="D.snaps.splice('+i+',1);save();render()">🗑</button></div>'}).join('')||'<p class="msg">لم تحفظ أي نسخة بعد.</p>';
+var sum='ملخص أسبوع '+(D.name||'البطل')+': أنجز '+weekFull()+' أيام كاملة من 7، وجمع '+L.p+' نقطة، وهو الآن «'+L.n+'» في المستوى '+(L.l+1)+'، وسلسلته '+streak()+' أيام.';
+$('t-ach').innerHTML='<div class="card"><h2>🎖️ الشارات</h2><div class="bg">'+b+'</div></div>'
++'<div class="card" style="text-align:center"><h2>🎁 صندوق المكافأة</h2><button class="chest'+(ok?' rdy':'')+'" aria-label="افتح الصندوق" onclick="chest()">'+(ok?'🎁':'🔒')+'</button><p class="msg">'+(ok?'أنجزت 5 أيام كاملة! اضغط لفتح الصندوق.':'أنجز 5 أيام كاملة هذا الأسبوع لتفتحه ('+weekFull()+' / 5).')+'</p></div>'
++'<div class="card"><h2>📋 ورقة الإنجاز</h2><div class="scroll">'+sheetH(false)+'</div><p class="msg">اضغط على أي مربع لتعليمه أو إزالته.</p><button class="btn noprint" onclick="prt()">🖨️ طباعة الورقة</button></div>'
++'<div class="card"><h2>📨 ملخص الأسبوع</h2><textarea id="sm" readonly>'+esc(sum)+'</textarea><button class="btn m" onclick="cp(\'sm\')">نسخ الملخص</button></div>'
++'<div class="card"><h2>🗂️ النسخ المحفوظة من الأيام</h2>'+sn+'</div>'}
+function chest(){if(weekFull()<5){toast('أكمل 5 أيام لفتح الصندوق 🔒');return}boom($('t-ach').querySelector('.chest'));toast('🎉 مكافأتك: '+(D.reward||'اتفق مع أهلك على مكافأة!'))}
+function snap(){var k=dk(dateOf(sel));D.snaps.unshift({k:k,n:DAYS[sel].n,p:Math.round(pct(sel)*100),v:JSON.parse(JSON.stringify(D.prog[k]||{})),ex:D.note[k]||'',t:new Date().toLocaleString('ar')});D.snaps=D.snaps.slice(0,20);save();render();toast('💾 تم حفظ نسخة اليوم')}
+function rsn(i){var s=D.snaps[i];D.prog[s.k]=JSON.parse(JSON.stringify(s.v));D.note[s.k]=s.ex;save();render();toast('تمت استعادة '+s.n)}
+function cp(id){var e=$(id);e.select();try{navigator.clipboard.writeText(e.value).then(function(){toast('تم النسخ ✅')},function(){toast('انسخ النص يدويًا')})}catch(x){toast('انسخ النص يدويًا')}}
+function set(){$('t-set').innerHTML='<div class="card"><h2>👤 ملفي</h2><label>اسم الطالب</label><input type="text" value="'+esc(D.name)+'" oninput="D.name=this.value;save();hero()" aria-label="اسم الطالب"><p class="msg">شخصيتي</p><div class="avs">'+AVS.map(function(a){return '<button class="'+(a===D.av?'sel':'')+'" onclick="D.av=\''+a+'\';save();render()">'+a+'</button>'}).join('')+'</div></div>'
++'<div class="card"><h2>💌 رسالة من ولي الأمر</h2><input type="text" value="'+esc(D.msg)+'" placeholder="مثال: أنا فخور بك، استمر!" oninput="D.msg=this.value;save()" aria-label="رسالة"><h2 style="margin-top:12px">🎁 مكافأة الأسبوع</h2><input type="text" value="'+esc(D.reward)+'" placeholder="مثال: خروجة للمطعم" oninput="D.reward=this.value;save()" aria-label="المكافأة"></div>'
++'<div class="card"><h2>💾 حفظ واستعادة كل البيانات</h2><p class="msg" style="margin-top:0">البيانات محفوظة على هذا الجهاز والمتصفح فقط. انسخ نسخة احتياطية كل أسبوع واحفظها في ملاحظاتك أو أرسلها لنفسك.</p><textarea id="bk" placeholder="الصق هنا النسخة التي تريد استعادتها"></textarea><button class="btn m" onclick="exB()">نسخ نسخة احتياطية</button><button class="btn g" onclick="imB()">استعادة من النص</button></div>'}
+function exB(){$('bk').value=JSON.stringify(D);cp('bk')}
+function imB(){try{var o=JSON.parse($('bk').value);if(!o||typeof o!=='object'||!o.prog)throw 0;D=Object.assign(defs(),o);save();render();toast('تمت الاستعادة ✅')}catch(e){toast('النص غير صالح')}}
+var tl=1500,ti=null;
+function fmt(){var e=$('tm');if(e)e.textContent=('0'+Math.floor(tl/60)).slice(-2)+':'+('0'+tl%60).slice(-2)}
+function tgo(){var b=$('tgo');if(ti){clearInterval(ti);ti=null;b.textContent='متابعة';return}b.textContent='إيقاف مؤقت';ti=setInterval(function(){tl--;fmt();if(tl<=0){clearInterval(ti);ti=null;tl=1500;fmt();var g=$('tgo');if(g)g.textContent='ابدأ';toast('⏰ انتهى التركيز! استرح 5 دقائق')}},1000)}
+function trs(){clearInterval(ti);ti=null;tl=1500;fmt();$('tgo').textContent='ابدأ'}
+function show(t){tab=t;NAV.forEach(function(n){$('t-'+n[0]).classList.toggle('on',n[0]===t)});[].forEach.call($('nav').children,function(b,i){b.setAttribute('aria-selected',NAV[i][0]===t)});scrollTo(0,0)}
+function render(){var a=document.activeElement,keep=a&&a.id;hero();home();school();week();ach();set();fmt();if(ti&&$('tgo'))$('tgo').textContent='إيقاف مؤقت'}
+function welcome(){var h=now.getHours(),g=h<12?'صباح الخير':h<18?'مساء الخير':'مساء النور',L=['كل مغامر عظيم يبدأ بخطوة صغيرة.','اليوم فرصة جديدة لتصبح أقوى.','عقلك يتدرب مثل العضلات، فاجعله يعمل!','الأبطال لا يتوقفون عند الخطأ.','دقائق قليلة اليوم تصنع فرقًا كبيرًا.','أنت أقرب إلى المستوى التالي مما تظن.'][now.getDate()%6],x=exams()[0],s=streak();
+var body=D.name?'<h2>'+g+' يا '+esc(D.name)+'!</h2><p>'+L+'</p>'+(s>0?'<p>🔥 سلسلتك '+s+' أيام، حافظ عليها!</p>':'<p>ابدأ سلسلة جديدة اليوم 🔥</p>')+(x&&x.left<=14?'<p>📝 اختبار '+esc(x.n)+' بعد '+x.left+' يوم</p>':'')+(D.msg?'<div class="pm">💌 '+esc(D.msg)+'</div>':''):'<h2>مرحبًا بالبطل الجديد!</h2><p>ما اسمك؟</p><input type="text" id="nm" placeholder="اكتب اسمك" aria-label="الاسم">';
+$('ov').innerHTML='<div class="mo"><div class="md"><div class="big">'+D.av+'</div>'+body+'<button class="btn g" onclick="go()">هيا نبدأ المغامرة 🚀</button></div></div>'}
+function go(){var n=$('nm');if(n&&n.value.trim()){D.name=n.value.trim();save()}$('ov').innerHTML='';render()}
+load();sel=off;$('nav').innerHTML=NAV.map(function(n,i){return '<button role="tab" aria-selected="'+(i===0)+'" onclick="show(\''+n[0]+'\')"><b>'+n[1]+'</b>'+n[2]+'</button>'}).join('');guide();render();welcome();
+</script>
+</body>
+</html>
